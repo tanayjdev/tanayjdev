@@ -164,10 +164,11 @@ I document the systems I build, the failures I reproduce, and the engineering de
 
 ### Latest
 
-- **[Moving Beyond the Happy Path: Failure Engineering, EndpointSlices, and Kubernetes Debugging](https://dev.to/tanayjdev/moving-beyond-the-happy-path-failure-engineering-endpointslices-and-kubernetes-debugging-2nkk)**
+- **[From Kubernetes Fundamentals to Helm, Ingress, TLS & Autoscaling: My Capstone Journey](https://dev.to/tanayjdev/from-kubernetes-fundamentals-to-helm-ingress-tls-autoscaling-my-capstone-journey-1je2)**
 
 ### Cloud & DevOps
 
+- [Moving Beyond the Happy Path: Failure Engineering, EndpointSlices, and Kubernetes Debugging](https://dev.to/tanayjdev/moving-beyond-the-happy-path-failure-engineering-endpointslices-and-kubernetes-debugging-2nkk)
 - [A Month of Building Real Infrastructure as Code — Terraform, Packer, and Ansible](https://dev.to/tanayjdev/a-month-of-building-real-infrastructure-as-code-terraform-packer-and-ansible-2li0)
 - [From Manual Deployments to Production-Style CI/CD on AWS](https://dev.to/tanayjdev/from-manual-deployments-to-production-style-cicd-building-an-automated-flask-pipeline-with-github-21ch)
 - [How I Deployed a Flask App on AWS with RDS, ALB & VPC](https://dev.to/tanayjdev/how-i-deployed-a-flask-app-on-aws-with-rds-alb-and-vpc-as-a-student-9ld)
