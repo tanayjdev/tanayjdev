@@ -73,25 +73,27 @@ Current direction:
 
 **[→ View Repository](https://github.com/tanayjdev/k8s-flask-devops-capstone)**
 
-**Sept 2026 · Completed**
+**September–October 2026 · Core implementation**
 
-A containerized Flask + PostgreSQL application on a local multi-node `kind` cluster, built as an **evidence-driven Kubernetes debugging and failure-engineering environment**.
+A Flask + PostgreSQL application on a local multi-node `kind` cluster, developed into an evidence-driven Kubernetes debugging and failure-engineering environment.
 
 #### Highlights
 
-- Flask Deployment — 2 replicas
-- PostgreSQL Deployment — 1 replica
-- Kubernetes Services + EndpointSlice-based debugging
-- ConfigMap + Secret configuration
-- Dependency-aware `/health` readiness
-- Verified liveness + startup probes
-- PostgreSQL PersistentVolumeClaim
-- Dedicated ServiceAccount with `automountServiceAccountToken: false`
-- Deliberate failures across configuration, routing, dependencies, authentication, readiness, storage, scheduling, RBAC, and infrastructure
-- Reproducible rebuild verified in isolated namespace `sep28-repro`
+- Separate Dev and Prod namespaces with independent Helm releases.
+- Reusable Helm chart with environment-specific values, upgrades, rollback, and adoption of existing resources.
+- Traefik Ingress with host- and path-based routing, HTTPS, and separate TLS Secrets.
+- Kubernetes Services, EndpointSlices, ConfigMaps, and Secrets.
+- Startup, readiness, and liveness probes explored through controlled failure exercises.
+- PostgreSQL Deployments and PersistentVolumeClaims, with storage identity preservation checks.
+- Dedicated ServiceAccount with `automountServiceAccountToken: false`; application RBAC audited.
+- Helm-managed `autoscaling/v2` HPA in Dev: 1–3 replicas, 70% CPU utilization target.
+- Controlled HPA validation: scale-up from 1 to 3 Ready replicas under load, followed by an eventual return to 1 after load removal. The exact natural `3 → 2 → 1` transition was not established.
+- Reproducible rebuild verified in isolated namespace `sep28-repro`.
+- Documented limitations: NetworkPolicy enforcement unverified, one PostgreSQL replica per namespace, no tested backup/restore, and no production deployment.
 
-**Stack:** `Kubernetes` · `kind` · `Flask` · `PostgreSQL` · `Docker`
+**Stack:** `Kubernetes` · `kind` · `Helm` · `Traefik` · `HPA` · `Flask` · `PostgreSQL` · `Docker`
 
+**Project scope:** Local learning and demonstration environment; not production-deployed.
 ---
 
 ### 02 · Terraform IaC Platform
