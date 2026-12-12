@@ -12,7 +12,11 @@ Building repeatable infrastructure, reliable delivery pipelines, and observable 
 
 </div>
 
+---
 
+🌐 **[View My Cloud & DevOps Portfolio](https://www.foliov.com/u/tanayjain)**
+
+Explore my projects, technical skills, and hands-on work across AWS, Terraform, Kubernetes and CI/CD.
 
 ---
 
