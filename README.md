@@ -60,7 +60,7 @@ Current direction:
 
 | Area | Technologies |
 |---|---|
-| **Cloud** | AWS — EC2, RDS, ALB, VPC, IAM, CloudWatch, Secrets Manager |
+| **Cloud** | AWS — EC2, VPC, VPC Peering, ALB, Auto Scaling, RDS, S3, DynamoDB, ECR, IAM, CloudWatch, Secrets Manager |
 | **Infrastructure as Code** | Terraform, Packer |
 | **Containers & Orchestration** | Docker, Docker Compose, Kubernetes, kind, Helm, Traefik, TLS Ingress, HPA |
 | **CI/CD** | GitHub Actions, OIDC |
@@ -93,12 +93,14 @@ A Flask + PostgreSQL application on a local multi-node `kind` cluster, developed
 - Dedicated ServiceAccount with `automountServiceAccountToken: false`; application RBAC audited.
 - Helm-managed `autoscaling/v2` HPA in Dev: 1–3 replicas, 70% CPU utilization target.
 - Controlled HPA validation: verified scale-up from 1 to 3 Ready replicas under load and eventual return to 1 after load removal; the exact intermediate `3 → 2 → 1` sequence was not established.
+- Dev-scoped observability: Prometheus ServiceMonitor target verified UP, six-panel Grafana dashboard, Grafana Alloy + Loki log collection, and controlled Alertmanager Slack `FIRING`/`RESOLVED` notification tests.
 - Reproducible rebuild verified in isolated namespace `sep28-repro`.
 - Documented limitations: NetworkPolicy enforcement unverified, one PostgreSQL replica per namespace, no tested backup/restore, and no production deployment.
 
-**Stack:** `Kubernetes` · `kind` · `Helm` · `Traefik` · `HPA` · `Flask` · `PostgreSQL` · `Docker`
+**Stack:** `Kubernetes` · `kind` · `Helm` · `Traefik` · `HPA` · `Prometheus` · `Grafana` · `Loki` · `Grafana Alloy` · `Alertmanager` · `Flask` · `PostgreSQL` · `Docker`
 
 **Project scope:** Local learning and demonstration environment; not production-deployed.
+
 ---
 
 ### 02 · Terraform IaC Platform
@@ -161,6 +163,12 @@ Python + boto3 automation for AWS administration, infrastructure checks, uptime 
 
 Bash automation for system health monitoring, disk alerts, log cleanup, user provisioning, and verified backups.
 
+### 🌐 EWB AWS VPC Peering
+
+**[EWB-VPC-Peering](https://github.com/tanayjdev/EWB-VPC-Peering)**
+
+Internship lab documenting private cross-VPC connectivity between `10.10.0.0/16` and `10.20.0.0/16`, route-table configuration, bastion-based OpenSSH `ProxyJump` access, and controlled ICMP failure/recovery validation. The lab resources were removed after testing.
+
 ---
 
 ## ✍️ Technical Writing
@@ -168,6 +176,10 @@ Bash automation for system health monitoring, disk alerts, log cleanup, user pro
 I document the systems I build, the failures I reproduce, and the engineering decisions behind them.
 
 ### Latest
+
+- **[Kubernetes Observability for a Flask App: Prometheus, Grafana, Loki, Alloy, and Alertmanager](https://dev.to/tanayjdev/kubernetes-observability-for-a-flask-app-prometheus-grafana-loki-alloy-and-alertmanager-1fnm)** — December 3, 2026
+
+### Recent
 
 - **[From Kubernetes Fundamentals to Helm, Ingress, TLS & Autoscaling: My Capstone Journey](https://dev.to/tanayjdev/from-kubernetes-fundamentals-to-helm-ingress-tls-autoscaling-my-capstone-journey-1je2)**
 
