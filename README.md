@@ -52,7 +52,7 @@ Current direction:
 <div align="center">
 
 <img
-  src="https://skillicons.dev/icons?i=aws,terraform,kubernetes,docker,ansible,python,linux,bash,git,github,postgresql&theme=dark"
+  src="https://skillicons.dev/icons?i=aws,terraform,kubernetes,docker,prometheus,grafana,ansible,python,linux,bash,git,github,postgresql&theme=dark"
   alt="Technologies: AWS, Terraform, Kubernetes, Docker, Ansible, Python, Linux, Bash, Git, GitHub, PostgreSQL"
 />
 
@@ -62,8 +62,9 @@ Current direction:
 |---|---|
 | **Cloud** | AWS — EC2, RDS, ALB, VPC, IAM, CloudWatch, Secrets Manager |
 | **Infrastructure as Code** | Terraform, Packer |
-| **Containers & Orchestration** | Docker, Docker Compose, Kubernetes, kind |
+| **Containers & Orchestration** | Docker, Docker Compose, Kubernetes, kind, Helm, Traefik, TLS Ingress, HPA |
 | **CI/CD** | GitHub Actions, OIDC |
+| **Observability** | Prometheus, Grafana, Loki, Grafana Alloy, Alertmanager |
 | **Configuration & Remote Management** | Ansible, AWS Systems Manager |
 | **Languages** | Python, Bash |
 | **Database** | PostgreSQL |
@@ -77,7 +78,7 @@ Current direction:
 
 **[→ View Repository](https://github.com/tanayjdev/k8s-flask-devops-capstone)**
 
-**September–October 2026 · Core implementation**
+**September–December 2026 · Completed implementation and documented validation**
 
 A Flask + PostgreSQL application on a local multi-node `kind` cluster, developed into an evidence-driven Kubernetes debugging and failure-engineering environment.
 
@@ -91,7 +92,7 @@ A Flask + PostgreSQL application on a local multi-node `kind` cluster, developed
 - PostgreSQL Deployments and PersistentVolumeClaims, with storage identity preservation checks.
 - Dedicated ServiceAccount with `automountServiceAccountToken: false`; application RBAC audited.
 - Helm-managed `autoscaling/v2` HPA in Dev: 1–3 replicas, 70% CPU utilization target.
-- Controlled HPA validation: scale-up from 1 to 3 Ready replicas under load, followed by an eventual return to 1 after load removal. The exact natural `3 → 2 → 1` transition was not established.
+- Controlled HPA validation: verified scale-up from 1 to 3 Ready replicas under load and eventual return to 1 after load removal; the exact intermediate `3 → 2 → 1` sequence was not established.
 - Reproducible rebuild verified in isolated namespace `sep28-repro`.
 - Documented limitations: NetworkPolicy enforcement unverified, one PostgreSQL replica per namespace, no tested backup/restore, and no production deployment.
 
